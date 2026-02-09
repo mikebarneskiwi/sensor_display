@@ -1,0 +1,92 @@
+<html>
+
+<head>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/api.js"></script>
+</head>
+
+<body style="padding: 20px">
+  <div id="message"><input type="text" id="key" /></div>
+  <div id="data">
+    <div class="spaceBetween">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Sensor Readings</div>
+        </div>
+        <div class="lastReading;">
+          <strong>Last Reading:</strong>
+          <span id="timestamp"></span>
+        </div>
+        <div id="last-reading" class="grid">
+          <div>
+            <div class="item-label">Temperature</div>
+            <div class="item-value">
+              <span id="temperature"></span> &deg;C
+            </div>
+          </div>
+          <div>
+            <div class="item-label">Humidity</div>
+            <div class="item-value">
+              <span id="humidity"></span> %
+            </div>
+          </div>
+          <div>
+            <div class="item-label">TVOC</div>
+            <div class="item-value">
+              <span id="tvoc"></span> ppb
+            </div>
+          </div>
+          <div>
+            <div class="item-label">eCO&#8322;</div>
+            <div class="item-value">
+              <span id="eco2"></span> ppm
+            </div>
+          </div>
+          <div>
+            <div class="item-label">AQI</div>
+            <div class="item-value">
+              <span id="aqi-pill" class="pill">
+                <span id="aqi"></span>
+                <span id="aqi-label"></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="nextReadingContainer" class="nextReading">
+        <div>Next reading in <span id="nextReadingInSeconds"></span> seconds.</div>
+        <div class="intervalButtons">
+          <label class="radioButton" for="day1"><input class="smallMarginRight" id="day1" name="since" checked
+              type="radio" value="24"></input>1
+            Day</label>
+          <label class="radioButton" for="day2"><input class="smallMarginRight" id="day2" name="since" type="radio"
+              value="48"></input>2
+            Days</label>
+          <label class="radioButton" for="day3"><input class="smallMarginRight" id="day3" name="since" type="radio"
+              value="72"></input>3
+            Days</label>
+          <label class="radioButton" for="week1"><input class="smallMarginRight" id="week1" name="since" type="radio"
+              value="168"></input>1
+            Week</label>
+        </div>
+      </div>
+    </div>
+    <div class="graphs">
+      <canvas class="graph" id="chart-temp"></canvas>
+      <canvas class="graph" id="chart-humidity"></canvas>
+      <canvas class="graph" id="chart-tvoc"></canvas>
+      <canvas class="graph" id="chart-eco2"></canvas>
+      <canvas class="graph" id="chart-aqi"></canvas>
+    </div>
+  </div>
+</body>
+<footer>
+  <script>
+    setup();
+  </script>
+</footer>
+
+</html>
